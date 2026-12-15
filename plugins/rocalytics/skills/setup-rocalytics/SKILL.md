@@ -1,6 +1,6 @@
 ---
 name: setup-rocalytics
-description: Add @rocapine/rocalytics-sdk to an Expo / React Native app and wire it end to end — the Rocalytics client (install, identify, purchases), onboarding run tracking, paywall presentation tracking and product analytics (Amplitude-style events to the warehouse). Detects the purchase stack (Superwall, RevenueCat, native paywalls on RevenueCat), installs and sets up @rocapine/react-native-onboarding when missing, and migrates a copied rocalytics.client.ts. Use when the user says "add product analytics", "send events to the warehouse", "add rocalytics", "set up rocalytics", "install the rocalytics sdk", "track paywalls / onboarding in rocalytics", or "migrate rocalytics.client.ts to the SDK".
+description: Add @rocapine/rocalytics-sdk to an Expo / React Native app and wire it end to end — the Rocalytics client (install, identify, purchases), onboarding run tracking, paywall presentation tracking, product analytics (Amplitude-style events to the warehouse) and feature flags from Lens. Detects the purchase stack (Superwall, RevenueCat, native paywalls on RevenueCat), installs and sets up @rocapine/react-native-onboarding when missing, and migrates a copied rocalytics.client.ts. Use when the user says "add product analytics", "send events to the warehouse", "add rocalytics", "set up rocalytics", "install the rocalytics sdk", "track paywalls / onboarding in rocalytics", "add feature flags", "read flags from Lens", or "migrate rocalytics.client.ts to the SDK".
 ---
 
 # Set up Rocalytics
@@ -45,6 +45,7 @@ Use `AskUserQuestion` (multi-select). The client is always included; say so in t
 - **Onboarding tracking** — report onboarding runs (steps, answers, completion). Pre-select if an onboarding exists.
 - **Paywall tracking** — report paywall presentations (shown / purchased / dismissed). Pre-select if paywalls exist.
 - **Product analytics** — product events to the Rocalytics warehouse, alongside Amplitude. Pre-select if Amplitude is installed.
+- **Feature flags** — read flags written in Lens (`flags.get`, `useFlag`). Pre-select if the app already uses a flag tool (Amplitude Experiment, remote config). Choosing it selects product analytics too (`$exposure` goes through it).
 
 Then show the plan in a few lines — detected stack, what will be installed, which files change — and continue. Ask again only when the scan is genuinely ambiguous (e.g. two purchase pipelines and no way to tell which is live).
 
@@ -86,7 +87,8 @@ Follow the references in this order, skipping what was not chosen:
 2. `references/onboarding-tracking.md` — onboarding runs.
 3. `references/paywall-tracking.md` — paywall presentations.
 4. `references/product-analytics.md` — product events. Run its allowlist gate first.
-5. `references/migration.md` — only if old Rocalytics code was found. Do it **while** wiring, not after: the old client and the SDK client must never both run.
+5. `references/feature-flags.md` — feature flags (rocalytics-sdk >= 0.14.1).
+6. `references/migration.md` — only if old Rocalytics code was found. Do it **while** wiring, not after: the old client and the SDK client must never both run.
 
 Rules that hold everywhere:
 
@@ -111,7 +113,7 @@ All three must pass before you report done. Fix what you broke; if a failure pre
 
 End with a short report:
 
-- **Connected** — client, identify, purchases (per stack), onboarding, paywalls, each with the file it lives in.
+- **Connected** — client, identify, purchases (per stack), onboarding, paywalls, flags, each with the file it lives in.
 - **Removed** — old client files, `trackOnboarding` calls, manual `onboarding_completed`.
 - **Needs a native build** — when peers were added.
 - **By hand** — Studio side (moments/paywalls published), anything the scan could not decide. With product analytics: the allowlist result, marked **release blocker** when the app id is not allowlisted.
