@@ -6,6 +6,12 @@ Format: `[version or date] — summary`. Breaking changes are marked **BREAKING*
 
 ---
 
+## [2026-12-15] — rocalytics plugin 0.5.0: feature flags in setup-rocalytics
+### Added
+- `/setup-rocalytics` offers **Feature flags**: `references/feature-flags.md` wires `@rocapine/rocalytics-sdk/flags` (>= 0.14.1) — one `RocalyticsFlags` next to the client and analytics modules (storage, AppState, `$exposure` through product analytics), `await flags.ready` on the existing splash, `flags.get` / `useFlag` reads with code defaults, `setAttributes` for custom filters, and a device check against `https://flags.rocapine.io/v1/flags/<bundle id>`. Flags are written in Lens.
+
+---
+
 ## [2026-11-24] — rocalytics plugin 0.4.0: setup-adjust
 ### Added
 - `/setup-adjust`: installs `react-native-adjust` + `@config-plugins/react-native-adjust` and wires one Adjust module — tokens read from the publishing platform (`adjust_app_token`, `adjust_event_tokens`; one multi-platform Adjust app, provisioned by `/provision-adjust`), init with sandbox in dev, attribution forwarded to Rocalytics `identify` (`adjust_id`, `adjust_attribution`) and RevenueCat, `roca_id` global partner parameter, `user_converted` (+ `trial_started` / `direct_subscription` when provisioned, ids matching meta-capi's StartTrial / Subscribe twins) from the purchase pipeline with `order_id` / `event_id` (no `setRevenue`: the store subscription call books revenue), App Store / Play subscription tracking, optional events. Replaces the `adjust-superwall` bridge and the expo-marketing-stack Adjust provider.
